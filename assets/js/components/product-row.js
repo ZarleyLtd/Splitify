@@ -225,11 +225,20 @@
       btn.title = ariaForState(st, otherNames);
       btn.innerHTML = '<img class="claims-slot-btn__img" src="' + resolveImageSrc(opts.category, opts.description, opts.productIcons) + '" alt="" draggable="false">' +
         badgeHtml(st, opts.claimMap, opts.currentUser, s.rowIndex, s.unitIndex);
-      if (opts.readOnly) btn.disabled = true;
+      // Read-only still answers "who claimed this?" for someone else's slot (matches theConfessional)
+      var readOnlyInfo = opts.readOnly && st === 'claimed-by-other' && !!opts.onClaimedByOtherClick;
+      if (opts.readOnly && !readOnlyInfo) btn.disabled = true;
       wrap.appendChild(btn);
 
       (function (rowIndex, unitIndex, slotState, buttonEl) {
-        if (opts.readOnly) return;
+        if (opts.readOnly) {
+          if (!readOnlyInfo) return;
+          buttonEl.addEventListener('click', function () {
+            opts.onClaimedByOtherClick(rowIndex, unitIndex, buttonEl);
+          });
+          buttonEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+          return;
+        }
         buttonEl.addEventListener('click', function () {
           if (slotState === 'claimed-by-other') {
             if (opts.onClaimedByOtherClick) opts.onClaimedByOtherClick(rowIndex, unitIndex, buttonEl);
