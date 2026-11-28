@@ -1,8 +1,8 @@
 /* @import must come before every other rule or browsers ignore it. */
 /* Brief message: shared pattern — see cursor-sites-shared/ui/BRIEF_MESSAGE.md */
-@import url('brief-message.css?v=20261120c');
+@import url('brief-message.css?v=20261128a');
 /* Working indicator: shared pattern — see cursor-sites-shared/ui/WORKING_INDICATOR.md */
-@import url('working-indicator.css?v=20261120c');
+@import url('working-indicator.css?v=20261128a');
 
 :root {
   --bg: #1f1a17;
