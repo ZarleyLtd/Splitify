@@ -37,8 +37,28 @@
     }
   }
 
+  /**
+   * Native modal <dialog>s (showModal) sit in the browser's top layer, above anything in <body>, and
+   * make the rest of the page inert: while one is open the overlay must be inside the topmost one.
+   */
+  function host() {
+    var open = document.querySelectorAll('dialog[open]');
+    for (var i = open.length - 1; i >= 0; i--) {
+      try {
+        if (open[i].matches(':modal')) return open[i];
+      } catch (e) {
+        return open[i]; // no :modal support: assume the last open dialog is on top
+      }
+    }
+    return document.body;
+  }
+
   function paintVisible(visible) {
     ensureOverlay();
+    if (visible) {
+      var h = host();
+      if (overlayEl.parentNode !== h) h.appendChild(overlayEl);
+    }
     overlayEl.classList.toggle('working-indicator--hidden', !visible);
     overlayEl.setAttribute('aria-busy', visible ? 'true' : 'false');
   }
